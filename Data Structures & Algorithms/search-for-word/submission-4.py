@@ -1,0 +1,31 @@
+class Solution:
+    def exist(self, board: List[List[str]], word: str) -> bool:
+        l = len(word)
+        m, n = len(board), len(board[0])
+        inter = ""
+        dirs = ((0, 1), (0, -1), (-1, 0), (1, 0))
+        vis = [[False for _ in range(n)] for _ in range(m)]
+        def solve(i, r, c, word):
+            if i == l:
+                return True
+            elif i > l:
+                return False
+            for j in range(4):
+                nr, nc = r + dirs[j][0], c + dirs[j][1]
+                if (0 <= nr < m) and (0 <= nc < n) and not vis[nr][nc] and board[nr][nc] == word[i]:
+                    vis[nr][nc] = True
+                    if solve(i + 1, nr, nc, word):
+                        return True
+                    vis[nr][nc] = False
+            
+            return False
+
+        for r in range(m):
+            for c in range(n):
+                if board[r][c] == word[0]:
+                    vis[r][c] = True
+                    if solve(1, r, c, word):
+                        return True
+                    vis[r][c] = False
+
+        return False
