@@ -1,0 +1,35 @@
+class DSU:
+    def __init__(self, n):
+        self.n = n
+        self.comp = [i for i in range(n+1)]
+        self.size = [1 for i in range(n+1)]
+    
+    def find(self, x):
+        if self.comp[x] == x:
+            return x
+        self.comp[x] = self.find(self.comp[x])
+        return self.comp[x]
+    
+    def union(self, x, y):
+        cx, cy = self.find(x), self.find(y)
+        if cx == cy:
+            return False
+        if self.size[cx] < self.size[cy]:
+            self.comp[cx] = cy
+            self.size[cy] += self.size[cx]
+        else:
+            self.comp[cy] = cx
+            self.size[cx] += self.size[cy]
+        return True
+
+class Solution:
+    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:
+        n = len(edges)
+        dsu = DSU(n)
+        for a, b in edges:
+            flag = dsu.union(a, b)
+            if not flag:
+                return [a, b]
+
+        return [-1, -1]
+
